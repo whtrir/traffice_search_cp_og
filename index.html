@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>resarch dorks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        body{
+            background:#000000;
+            color:#ccc;
+            font-family:monospace;
+            min-height:100vh;
+        }
+
+        .container{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            padding:30px 15px 50px;
+            max-width:850px;
+            margin:0 auto;
+        }
+
+        img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            object-fit:cover;
+            box-shadow:0 0 15px rgba(255,0,0,0.3);
+            margin-bottom:15px;
+        }
+
+        .header-text{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .header-text i{
+            font-size:13px;
+            color:#666;
+            font-style:normal;
+        }
+
+        .header-text .tags{
+            margin-top:6px;
+            display:flex;
+            gap:10px;
+            justify-content:center;
+        }
+
+        .header-text .tags span{
+            /* color:red; */
+            font-size:12px;
+        }
+
+        .input-wrap{
+            position:relative;
+            width:90%;
+            max-width:450px;
+            margin-bottom:10px;
+        }
+
+        .input-wrap i{
+            position:absolute;
+            left:14px;
+            top:50%;
+            transform:translateY(-50%);
+            color:green;
+            font-size:12px;
+        }
+
+        .input-wrap input{
+            width:100%;
+            padding:10px 15px 10px 38px;
+            border:1px solid #222;
+            border-radius:20px;
+            background:#111;
+            color:#eee;
+            font-size:14px;
+            font-family:monospace;
+            outline:none;
+        }
+
+        .input-wrap input:focus{
+            /* border-color: green; */
+        }
+
+        .live-hint{
+            font-size:11px;
+            color:#555;
+            margin-bottom:20px;
+        }
+
+        .live-hint b{
+            color:green;
+        }
+
+        .engines{
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            justify-content:center;
+            margin-bottom:25px;
+        }
+
+        .eng-btn{
+            padding:6px 14px;
+            border:1px solid #222;
+            border-radius:15px;
+            background:#0a0a0a;
+            color:#666;
+            font-size:12px;
+            font-family:monospace;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            gap:5px;
+        }
+
+        .eng-btn:hover{
+            color:#aaa;
+            border-color:#333;
+        }
+
+        .eng-btn.on{
+            border-color: green;
+            color: whitesmoke;
+        }
+
+        .section{
+            width:100%;
+            margin-bottom:20px;
+        }
+
+        .sec-head{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            margin-bottom:10px;
+            border-bottom:1px solid #1a1a1a;
+            padding-bottom:6px;
+        }
+
+        .sec-head .ico{
+            width:28px;
+            height:28px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            flex-shrink:0;
+        }
+
+        .ico.fb{background:rgba(24,119,242,0.15);color:#1877F2;border:1px solid rgba(24,119,242,0.3)}
+        .ico.ig{background:rgba(228,64,95,0.15);color:#E4405F;border:1px solid rgba(228,64,95,0.3)}
+        .ico.tt{background:rgba(0,242,234,0.1);color:#00f2ea;border:1px solid rgba(0,242,234,0.2)}
+        .ico.gen{background:rgba(255,0,0,0.08);border:1px solid rgba(255,0,0,0.2)}
+
+        .sec-head h3{
+            font-size:13px;
+            font-weight:normal;
+            text-transform:uppercase;
+            letter-spacing:1px;
+        }
+
+        .sec-head .cnt{
+            margin-left:auto;
+            font-size:10px;
+            color:#444;
+        }
+
+        .dorks-list{
+            display:flex;
+            flex-direction:column;
+            gap:6px;
+        }
+
+        .d-btn{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            width:100%;
+            padding:10px 12px;
+            border:1px solid #1a1a1a;
+            border-radius:6px;
+            background:#0d0d0d;
+            color:#bbb;
+            font-size:12px;
+            font-family:monospace;
+            cursor:pointer;
+            text-align:left;
+        }
+
+        .d-btn:hover{
+            background:#141414;
+            border-color:#2a2a2a;
+            padding-left:16px;
+        }
+
+        .d-btn .arr{
+            margin-left:auto;
+            color:#333;
+            font-size:10px;
+            flex-shrink:0;
+        }
+
+        .d-btn:hover .arr{
+            color:green;
+        }
+
+        .d-btn .hl{
+            color:green;
+        }
+
+        .ctx-menu{
+            position:fixed;
+            background:#111;
+            border:1px solid #2a2a2a;
+            border-radius:4px;
+            padding:4px 0;
+            min-width:180px;
+            z-index:999;
+            display:none;
+        }
+
+        .ctx-menu.show{
+            display:block;
+        }
+
+        .ctx-item{
+            padding:8px 14px;
+            font-size:12px;
+            font-family:monospace;
+            color:#bbb;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .ctx-item:hover{
+            background:#1a1a1a;
+            color:#fff;
+        }
+
+        .ctx-item i{
+            width:14px;
+            text-align:center;
+            font-size:11px;
+            color:#666;
+        }
+
+        .ctx-item:hover i{
+            color:green;
+        }
+
+        .ctx-sep{
+            height:1px;
+            background:#1a1a1a;
+            margin:3px 0;
+        }
+
+        .foot{
+            margin-top:30px;
+            font-size:11px;
+            color:#333;
+            border-top:1px solid #1a1a1a;
+            padding-top:15px;
+        }
+
+        .foot .blink{
+            display:inline-block;
+            width:6px;
+            height:12px;
+            background:green;
+            vertical-align:middle;
+            margin-left:3px;
+            animation:bl 1s step-end infinite;
+        }
+
+        @keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+
+       
+
+
+        @media(max-width:500px){
+            .d-btn{font-size:11px;padding:8px 10px}
+            img{width:110px;height:110px}
+        }
+
+.yt-card{
+    margin-top: 18px;
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    background: #0d0d0d;
+    overflow: hidden;
+}
+
+.yt-top{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.yt-ico{
+    font-size: 22px;
+    color: red;
+    flex-shrink: 0;
+}
+
+.yt-info{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.yt-name{
+    color: #ddd;
+    font-size: 13px;
+}
+
+.yt-handle{
+    color: #555;
+    font-size: 11px;
+}
+
+.yt-sub{
+    padding: 5px 14px;
+    background: red;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: monospace;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.yt-sub:hover{
+    background: #cc0000;
+}
+
+.yt-frame-wrap{
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000;
+}
+
+.yt-frame-wrap iframe{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <img src="https://yt3.googleusercontent.com/rimumpVruqgdRQl-I8CsPpwCpTwAoq1JNPCRHrISCkUoXjfmYKSAURomg9W3wRHo6HXpZl8Pl7c=s160-c-k-c0x00ffffff-no-rj" alt="CoderXpjs">
+
+    <div class="header-text">
+        <i>Find source traffic</i>
+        <div class="tags">
+            <span>#adbluemedia</span>
+            <span>#Ogads</span>
+        </div>
+           <div class="yt-card">
+            <div class="yt-top">
+                <i class="fab fa-youtube yt-ico"></i>
+                <div class="yt-info">
+                    <span class="yt-name">Coderxpjs</span>
+                    <span class="yt-handle">@coderxpjs</span>
+                </div>
+                <a href="https://www.youtube.com/@coderxpjs" target="_blank" class="yt-sub">
+                    <i class="fab fa-youtube"></i> Subscribe
+                </a>
+            </div>
+            <div class="yt-frame-wrap">
+                <iframe 
+                    src="https://www.youtube.com/embed/videoseries?list=UUPVti_rUPJ04JDhxvVMsS3g" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-wrap">
+        <input type="text" placeholder="url website" id="inp" spellcheck="false" autocomplete="off">
+    </div>
+
+    <div class="engines">
+        <button class="eng-btn on" data-e="google"><i class="fab fa-google"></i> Google</button>
+        <button class="eng-btn" data-e="brave"><i class="fas fa-shield-halved"></i> Brave</button>
+        <button class="eng-btn" data-e="yandex"><i class="fas fa-y"></i> Yandex</button>
+        <button class="eng-btn" data-e="duckduckgo"><i class="fas fa-magnifying-glass"></i> DuckDuckGo</button>
+        <button class="eng-btn" data-e="bing"><i class="fab fa-microsoft"></i> Bing</button>
+    </div>
+
+    <div id="out"></div>
+
+</div>
+
+<div class="ctx-menu" id="ctx">
+    <div class="ctx-item" id="ctxSearch"><i class="fas fa-external-link-alt"></i> new window</div>
+    <div class="ctx-item" id="ctxCopy"><i class="fas fa-copy"></i> copy dork</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" id="ctxGoogle"><i class="fab fa-google"></i> search google</div>
+    <div class="ctx-item" id="ctxBrave"><i class="fas fa-shield-halved"></i> search brave</div>
+    <div class="ctx-item" id="ctxYandex"><i class="fas fa-y"></i> search yandex</div>
+    <div class="ctx-item" id="ctxDuck"><i class="fas fa-magnifying-glass"></i> search duckduckgo</div>
+    <div class="ctx-item" id="ctxBing"><i class="fab fa-microsoft"></i> search bing</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+var eng = {
+    google: 'https://www.google.com/search?q=',
+    brave: 'https://search.brave.com/search?q=',
+    yandex: 'https://yandex.com/search/?text=',
+    duckduckgo: 'https://duckduckgo.com/?q=',
+    bing: 'https://www.bing.com/search?q='
+};
+
+var curEng = 'google'
+var ctxQuery = ''
+var ctxMenu = document.getElementById('ctx')
+
+var sections = [
+        {
+        name: 'General',
+        ico: 'gen',
+        icon: 'fas fa-globe',
+        dorks: [
+            '"{d}"',
+            '"{d}" OR "www.{d}"',
+            'inurl:{d}',
+            'intitle:"{d}"',
+            'cache:{d}',
+            'related:{d}'
+        ]
+    },
+    {
+        name: 'Facebook',
+        ico: 'fb',
+        icon: 'fab fa-facebook-f',
+        dorks: [
+            'site:facebook.com "{d}" "intro"',
+            'site:facebook.com "{d}"',
+            'site:facebook.com "{d}" "post"',
+            'site:facebook.com "{d}" "comment"',
+            'site:facebook.com "{d}" "share"',
+            'site:facebook.com "{d}" "review"',
+            'site:facebook.com/groups "{d}"',
+            'site:facebook.com "{d}" "link"',
+            'site:facebook.com "{d}" "visit"',
+            'site:facebook.com "{d}" "free"',
+            'site:facebook.com "{d}" "download"',
+            'site:facebook.com "{d}" "click here"'
+        ]
+    },
+    {
+        name: 'Instagram',
+        ico: 'ig',
+        icon: 'fab fa-instagram',
+        dorks: [
+            'site:instagram.com "{d}" "followers"',
+            'site:instagram.com inurl:/ "{d}"',
+            'site:instagram.com "{d}"',
+            'site:instagram.com "{d}" "bio"',
+            'site:instagram.com "{d}" "link"',
+            'site:instagram.com "{d}" "story"',
+            'site:instagram.com "{d}" "reel"',
+            'site:instagram.com/p/ "{d}"'
+        ]
+    },
+    {
+        name: 'TikTok',
+        ico: 'tt',
+        icon: 'fab fa-tiktok',
+        dorks: [
+            'site:tiktok.com ("bit.ly" OR "tinyurl") "{s}"',
+            'site:tiktok.com/@ "{d}"',
+            'site:tiktok.com "{d}"',
+            '"{d}" "link in bio"',
+            'site:tiktok.com "{d}" "fyp"',
+            'site:tiktok.com "{d}" "viral"',
+            'site:tiktok.com "{d}" "free"',
+            'site:tiktok.com "{d}" "download"'
+        ]
+    },
+    {
+        name: 'x',
+        ico: 'gen',
+        icon: 'fab fa-x-twitter',
+        dorks: [
+            'site:x.com "{d}"',
+            'site:twitter.com "{d}"',
+            'site:x.com "{d}" "link"',
+            'site:twitter.com "{d}" "bio"',
+            'site:x.com "{d}" "follow"',
+            'site:twitter.com "{d}" "thread"'
+        ]
+    },
+    {
+        name: 'YouTube',
+        ico: 'gen',
+        icon: 'fab fa-youtube',
+        dorks: [
+            'site:youtube.com "{d}"',
+            'site:youtube.com "{d}" "description"',
+            'site:youtube.com "{d}" "comment"',
+            'site:youtu.be "{d}"'
+        ]
+    },
+    {
+        name: 'Reddit',
+        ico: 'gen',
+        icon: 'fab fa-reddit-alien',
+        dorks: [
+            'site:reddit.com "{d}"',
+            'site:reddit.com "{d}" "comments"',
+            'site:reddit.com "{d}" "submitted"',
+            'site:reddit.com/r/ "{d}"'
+        ]
+    },
+    {
+        name: 'Telegram',
+        ico: 'gen',
+        icon: 'fab fa-telegram',
+        dorks: [
+            'site:t.me "{d}"',
+            'site:telegram.me "{d}"',
+            'site:t.me "{d}" "channel"',
+            'site:t.me "{d}" "join"'
+        ]
+    },
+    {
+        name: 'LinkedIn',
+        ico: 'gen',
+        icon: 'fab fa-linkedin',
+        dorks: [
+            'site:linkedin.com "{d}"',
+            'site:linkedin.com "{d}" "post"',
+            'site:linkedin.com "{d}" "article"'
+        ]
+    },
+    {
+        name: 'Paste  Leaks',
+        ico: 'gen',
+        icon: 'fas fa-paste',
+        dorks: [
+            'site:pastebin.com "{d}"',
+            'site:ghostbin.com "{d}"',
+            'site:paste.ee "{d}"',
+            'site:justpaste.it "{d}"',
+            'site:rentry.co "{d}"',
+            'site:paste.rs "{d}"'
+        ]
+    },
+    {
+        name: 'Shorteners',
+        ico: 'gen',
+        icon: 'fas fa-link',
+        dorks: [
+            'site:bit.ly "{d}"',
+            'site:tinyurl.com "{d}"',
+            'site:t.co "{d}"',
+            'site:ouo.io "{d}"',
+            'site:shrinkme.io "{d}"',
+            '("bit.ly" OR "tinyurl" OR "ouo.io" OR "shrinkme.io") "{s}"'
+        ]
+    },
+    {
+        name: 'Forums  Boards',
+        ico: 'gen',
+        icon: 'fas fa-comments',
+        dorks: [
+            'site:forum "{d}"',
+            'site:board "{d}"',
+            'site:trusted.example.com "{d}"',
+            'site:blackhatworld.com "{d}"',
+            'site:warriorforum.com "{d}"',
+            'site:reddit.com/r/SEO "{d}"',
+            'site:reddit.com/r/affiliate "{d}"'
+        ]
+    }
+]
+var inp = document.getElementById('inp')
+var toastEl = document.getElementById('toast')
+
+function val(){
+    return inp.value.trim() || 'd4y.site'
+}
+
+function short(){
+    var v = inp.value.trim()
+    if(!v) return 'd4y'
+    return v.split('.')[0]
+}
+
+function hl(text, d, s){
+    var esc = d.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+    var escS = s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+    var r = new RegExp('(' + esc + '|' + escS + ')','g')
+    return text.replace(r, '<span class="hl">$1</span>')
+}
+
+function build(){
+    var d = val()
+    var s = short()
+    var h = ''
+
+    for(var i = 0; i < sections.length; i++){
+        var sec = sections[i]
+        h += '<div class="section">'
+        h += '<div class="sec-head">'
+        h += '<div class="ico ' + sec.ico + '"><i class="' + sec.icon + '"></i></div>'
+        h += '<h3>' + sec.name + '</h3>'
+        h += '<span class="cnt">' + sec.dorks.length + '</span>'
+        h += '</div>'
+        h += '<div class="dorks-list">'
+
+        for(var j = 0; j < sec.dorks.length; j++){
+            var filled = sec.dorks[j].replace(/\{d\}/g, d).replace(/\{s\}/g, s)
+            var display = hl(filled, d, s)
+            h += '<button class="d-btn" data-q="' + encodeURIComponent(filled) + '">'
+            h += '<span>' + display + '</span>'
+            h += '<span class="arr"><i class="fas fa-external-link-alt"></i></span>'
+            h += '</button>'
+        }
+
+        h += '</div></div>'
+    }
+
+    out.innerHTML = h
+    
+    var btns = document.querySelectorAll('.d-btn')
+    for(var k = 0; k < btns.length; k++){
+        btns[k].onclick = function(){
+            var q = decodeURIComponent(this.getAttribute('data-q'))
+            window.open(eng[curEng] + encodeURIComponent(q), '_blank')
+            toast('searching on ' + curEng + '...')
+        };
+
+        btns[k].oncontextmenu = function(e){
+            e.preventDefault()
+            ctxQuery = decodeURIComponent(this.getAttribute('data-q'))
+            ctxMenu.style.left = e.clientX + 'px'
+            ctxMenu.style.top = e.clientY + 'px'
+            ctxMenu.classList.add('show')
+        }
+    }
+}
+
+document.getElementById('ctxSearch').onclick = function(){
+    window.open(eng[curEng] + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+    toast('new window - ' + curEng)
+};
+
+document.getElementById('ctxCopy').onclick = function(){
+    navigator.clipboard.writeText(ctxQuery)
+    hideCtx()
+    toast('copied')
+}
+
+document.getElementById('ctxGoogle').onclick = function(){
+    window.open(eng.google + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+}
+
+document.getElementById('ctxBrave').onclick = function(){
+    window.open(eng.brave + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+}
+
+document.getElementById('ctxYandex').onclick = function(){
+    window.open(eng.yandex + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+}
+
+document.getElementById('ctxDuck').onclick = function(){
+    window.open(eng.duckduckgo + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+}
+
+document.getElementById('ctxBing').onclick = function(){
+    window.open(eng.bing + encodeURIComponent(ctxQuery), '_blank')
+    hideCtx()
+}
+
+function hideCtx(){
+    ctxMenu.classList.remove('show')
+}
+
+document.addEventListener('click', function(){
+    hideCtx()
+})
+
+document.addEventListener('scroll', function(){
+    hideCtx()
+})
+
+inp.addEventListener('input', function(){
+    build()
+})
+
+var engBtns = document.querySelectorAll('.eng-btn')
+for(var i = 0; i < engBtns.length; i++){
+    engBtns[i].onclick = function(){
+        for(var j = 0; j < engBtns.length; j++) engBtns[j].classList.remove('on')
+        this.classList.add('on')
+        curEng = this.getAttribute('data-e')
+        // toast('engine: ' + curEng)
+    }
+}
+
+function toast(msg){
+    toastEl.textContent = msg
+    toastEl.classList.add('show')
+    clearTimeout(toastEl._t)
+    toastEl._t = setTimeout(function(){
+        toastEl.classList.remove('show')
+    }, 1800)
+}
+
+build()
+
+</script>
+</body>
+</html>
